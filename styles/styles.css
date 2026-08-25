@@ -1,0 +1,370 @@
+:root {
+    --bg-pastel-1: #d0ffc5;
+    /* Crema */
+    --bg-pastel-2: #fac6f3;
+    /* Lavanda suave */
+    --bg-pastel-3: #f7f1c3;
+    /* Menta */
+    --bg-pastel-4: #f5b9b9;
+    /* Alice Blue */
+    --bg-pastel-5: #cdf7f8;
+
+    --webkit-scrollbar-color: #9700d3;
+
+    /* Seashell */
+    --primary-font: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-pastel-2) var(--bg-pastel-1);
+}
+
+body {
+    font-family: var(--primary-font);
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Permitir desplazamiento vertical, evitar horizontal */
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Siempre al principio para el scroll */
+    align-items: center;
+    position: relative;
+    background-color: var(--bg-pastel-1);
+    transition: background-color 2s ease-in-out;
+    padding-bottom: 50px;
+    /* Margen inferior general */
+}
+
+/* Custom Scrollbar (WebKit) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-pastel-1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-pastel-2);
+    border-radius: 10px;
+    border: 2px solid var(--bg-pastel-1);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--webkit-scrollbar-color) !important;
+}
+
+/* Animación de fondo pastel */
+@keyframes pastelCycle {
+    0% {
+        background-color: var(--bg-pastel-1);
+    }
+
+    25% {
+        background-color: var(--bg-pastel-2);
+    }
+
+    50% {
+        background-color: var(--bg-pastel-3);
+    }
+
+    75% {
+        background-color: var(--bg-pastel-4);
+    }
+
+    100% {
+        background-color: var(--bg-pastel-5);
+    }
+}
+
+body.animate-bg {
+    animation: pastelCycle 8s infinite linear alternate;
+}
+
+/* Header */
+.main-header {
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    z-index: 20;
+    background: rgba(252, 230, 251, 0.877);
+    /* Más visible */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(162, 219, 219, 0.808);
+    margin-bottom: 10px;
+    /* Separación mínima */
+}
+
+.main-header h1 {
+    font-family: 'Quicksand', serif;
+    font-size: 3.6rem;
+    color: #f567ddde;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    position: relative;
+    display: inline-block;
+}
+
+/* Corazones laterales que no alteran el flujo del contenedor */
+.main-header h1::before,
+.main-header h1::after {
+    content: '❤';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64ffb1;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+.main-header h1::before {
+    left: -40px;
+}
+
+.main-header h1::after {
+    right: -40px;
+}
+
+/* Contenedor de la Galería */
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    max-width: 400px;
+    /* En móvil se limita a uno */
+    position: relative;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+.gallery-container {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(0.2px);
+    -webkit-backdrop-filter: blur(0.2px);
+    border: 8px solid rgba(250, 218, 242, 0.25);
+    transition: background 0.5s ease;
+}
+
+.desktop-only {
+    display: none;
+}
+
+.gallery-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gallery-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    /* Fondo transparente para que el contenedor glassmorphism luzca */
+}
+
+/* Estado especial para imágenes que no llenan el contenedor */
+.gallery-item.ratio-mismatch {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.gallery-item.active {
+    opacity: 1;
+    z-index: 2;
+    /* Imagen nueva aparece 'detrás' (aunque opaca) */
+}
+
+.gallery-item.previous {
+    opacity: 0;
+    /* Empieza a desaparecer gradualmente */
+    z-index: 3;
+    /* Se mantiene arriba mientras se desvanece */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Asegura que la imagen se vea completa */
+    object-position: center;
+    /* Centrado horizontal y vertical */
+    background-color: transparent;
+    transform: scale(1.0);
+    transform-origin: center center;
+}
+
+/* Efecto Ken Burns (Zoom suave central) mediante animación */
+@keyframes zoomEffect {
+    from {
+        transform: scale(1.0);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Mantenemos la animación tanto en el activo como en el que está saliendo (previous) */
+.gallery-item.active img,
+.gallery-item.previous img {
+    /* Aumentamos duración para que no termine bruscamente */
+    animation: zoomEffect 12s ease-out forwards;
+}
+
+/* Corazones Flotantes */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -80px;
+    opacity: 0.8;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+    animation: floatHeart 10s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Botón Flotante */
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgb(250, 134, 244);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #742877;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+}
+
+.floating-btn.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 105, 180, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
+    }
+}
+
+@media (max-width: 720px) {
+    .main-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Responsive fixes */
+@media (max-width: 480px) {
+    .content-wrapper {
+        width: 90%;
+        margin-top: 5px;
+        /* Reducido ya que el header es relativo */
+    }
+
+    .main-header h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Desktop specific adjustments */
+@media (min-width: 1024px) {
+    body {
+        justify-content: flex-start;
+        padding-top: 0;
+        /* Header relativo maneja el espacio */
+        padding-bottom: 40px;
+        /* Espacio para scroll al final */
+    }
+
+    .main-header {
+        background: transparent;
+        backdrop-filter: none;
+        border-bottom: none;
+        margin-bottom: 20px;
+    }
+
+    .content-wrapper {
+        margin-top: 0;
+        max-width: 1200px;
+        width: 90%;
+    }
+
+    .gallery-container {
+        flex: 1;
+        max-width: 350px;
+    }
+
+    .desktop-only {
+        display: block;
+    }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>KendryMer</title>
+
+    <!-- Meta etiquetas para redes sociales (Open Graph) -->
+    <meta property="og:title" content="KendryMer">
+    <meta property="og:description" content="Feliz Cumpleaños: KendryMer.">
+    <meta property="og:image" content="https://maat444.github.io/kendrycumple/images/amor.webp">
+    <meta property="og:url" content="https://maat444.github.io/kendrycumple/">
+    <meta property="og:type" content="website">
+
+    <!-- WhatsApp / Social Thumbnail -->
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KendryMer">
+    <meta name="twitter:description" content="Feliz Cumpleaños: KendryMer.">
+    <meta name="twitter:image" content="https://maat444.github.io/kendrycumple/images/amor.webp">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f0bfcf">
+
+    <link rel="stylesheet" href="styles/styles.css?v=1.2">
+    <!-- Precarga de tipografía moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+</head>
+
+<body>
+    <header class="main-header">
+        <h1 id="person-name">Kendry Merch</h1>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- Tres contenedores para la versión desktop, solo uno visible en móvil -->
+        <div id="gallery-1" class="gallery-container"></div>
+        <div id="gallery-2" class="gallery-container desktop-only"></div>
+        <div id="gallery-3" class="gallery-container desktop-only"></div>
+    </main>
+
+    <div id="hearts-container" class="hearts-container"></div>
+
+    <!-- Canvas para confeti detrás de la tarjeta -->
+    <canvas id="bg-confetti-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5;"></canvas>
+
+    <button id="audio-toggle" class="floating-btn" aria-label="Reproducir música">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+    </button>
+
+    <script src="js/script.js?v=1.2"></script>
+</body>
+
+</html>
